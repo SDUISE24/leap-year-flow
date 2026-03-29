@@ -1,0 +1,182 @@
+{
+  "version": "1.0",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": { "x": 300, "y": 50 },
+      "text": "开始"
+    },
+    {
+      "id": "prompt",
+      "type": "process",
+      "position": { "x": 300, "y": 120 },
+      "text": "显示提示语 'Please input year'"
+    },
+    {
+      "id": "input",
+      "type": "input",
+      "position": { "x": 300, "y": 190 },
+      "text": "读取用户输入 (存入 buf)"
+    },
+    {
+      "id": "datacate",
+      "type": "subroutine",
+      "position": { "x": 300, "y": 260 },
+      "text": "调用子程序 datacate\n(字符串转数字)"
+    },
+    {
+      "id": "ifyears",
+      "type": "subroutine",
+      "position": { "x": 300, "y": 330 },
+      "text": "调用子程序 ifyears\n(判断闰年)"
+    },
+    {
+      "id": "decision1",
+      "type": "decision",
+      "position": { "x": 300, "y": 400 },
+      "text": "CF标志位是否为1?\n(是闰年?)"
+    },
+    {
+      "id": "leap",
+      "type": "output",
+      "position": { "x": 150, "y": 470 },
+      "text": "输出 'Leap Year'"
+    },
+    {
+      "id": "not_leap",
+      "type": "output",
+      "position": { "x": 450, "y": 470 },
+      "text": "输出 'Not Leap Year'"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": { "x": 300, "y": 540 },
+      "text": "程序结束 (Exit)"
+    },
+    {
+      "id": "datacate_start",
+      "type": "subroutine_start",
+      "position": { "x": 600, "y": 100 },
+      "text": "子程序 datacate\n(字符串转数值)"
+    },
+    {
+      "id": "datacate_init",
+      "type": "process",
+      "position": { "x": 600, "y": 170 },
+      "text": "BX=0 (结果), SI指向buf, CX=字符数"
+    },
+    {
+      "id": "datacate_loop",
+      "type": "process",
+      "position": { "x": 600, "y": 240 },
+      "text": "取字符 -> AL\nAL = AL - '0'\nBX = BX * 10 + AX\nSI++"
+    },
+    {
+      "id": "datacate_check",
+      "type": "decision",
+      "position": { "x": 600, "y": 310 },
+      "text": "CX > 0 ?"
+    },
+    {
+      "id": "datacate_return",
+      "type": "process",
+      "position": { "x": 600, "y": 380 },
+      "text": "AX = BX (返回结果)"
+    },
+    {
+      "id": "datacate_end",
+      "type": "subroutine_end",
+      "position": { "x": 600, "y": 450 }
+    },
+    {
+      "id": "ifyears_start",
+      "type": "subroutine_start",
+      "position": { "x": 900, "y": 100 },
+      "text": "子程序 ifyears\n(核心判断逻辑)"
+    },
+    {
+      "id": "ifyears_100",
+      "type": "process",
+      "position": { "x": 900, "y": 170 },
+      "text": "AX = 年份 % 100"
+    },
+    {
+      "id": "ifyears_decision1",
+      "type": "decision",
+      "position": { "x": 900, "y": 240 },
+      "text": "余数 == 0 ?\n(能被100整除?)"
+    },
+    {
+      "id": "ifyears_400",
+      "type": "process",
+      "position": { "x": 1050, "y": 310 },
+      "text": "AX = 年份 % 400"
+    },
+    {
+      "id": "ifyears_decision2",
+      "type": "decision",
+      "position": { "x": 1050, "y": 380 },
+      "text": "余数 == 0 ?\n(能被400整除?)"
+    },
+    {
+      "id": "ifyears_4",
+      "type": "process",
+      "position": { "x": 750, "y": 310 },
+      "text": "AX = 年份 % 4"
+    },
+    {
+      "id": "ifyears_decision3",
+      "type": "decision",
+      "position": { "x": 750, "y": 380 },
+      "text": "余数 == 0 ?\n(能被4整除?)"
+    },
+    {
+      "id": "ifyears_stc",
+      "type": "process",
+      "position": { "x": 900, "y": 450 },
+      "text": "STC (设置CF=1)\n是闰年"
+    },
+    {
+      "id": "ifyears_clc",
+      "type": "process",
+      "position": { "x": 900, "y": 520 },
+      "text": "CLC (设置CF=0)\n不是闰年"
+    },
+    {
+      "id": "ifyears_end",
+      "type": "subroutine_end",
+      "position": { "x": 900, "y": 590 }
+    }
+  ],
+  "edges": [
+    { "from": "start", "to": "prompt", "text": "" },
+    { "from": "prompt", "to": "input", "text": "" },
+    { "from": "input", "to": "datacate", "text": "" },
+    { "from": "datacate", "to": "ifyears", "text": "" },
+    { "from": "ifyears", "to": "decision1", "text": "" },
+    { "from": "decision1", "to": "leap", "text": "是" },
+    { "from": "decision1", "to": "not_leap", "text": "否" },
+    { "from": "leap", "to": "end", "text": "" },
+    { "from": "not_leap", "to": "end", "text": "" },
+    { "from": "datacate_start", "to": "datacate_init", "text": "" },
+    { "from": "datacate_init", "to": "datacate_loop", "text": "" },
+    { "from": "datacate_loop", "to": "datacate_check", "text": "" },
+    { "from": "datacate_check", "to": "datacate_loop", "text": "是", "loop": true },
+    { "from": "datacate_check", "to": "datacate_return", "text": "否" },
+    { "from": "datacate_return", "to": "datacate_end", "text": "" },
+    { "from": "ifyears_start", "to": "ifyears_100", "text": "" },
+    { "from": "ifyears_100", "to": "ifyears_decision1", "text": "" },
+    { "from": "ifyears_decision1", "to": "ifyears_400", "text": "是" },
+    { "from": "ifyears_decision1", "to": "ifyears_4", "text": "否" },
+    { "from": "ifyears_400", "to": "ifyears_decision2", "text": "" },
+    { "from": "ifyears_4", "to": "ifyears_decision3", "text": "" },
+    { "from": "ifyears_decision2", "to": "ifyears_stc", "text": "是" },
+    { "from": "ifyears_decision2", "to": "ifyears_clc", "text": "否" },
+    { "from": "ifyears_decision3", "to": "ifyears_stc", "text": "是" },
+    { "from": "ifyears_decision3", "to": "ifyears_clc", "text": "否" },
+    { "from": "ifyears_stc", "to": "ifyears_end", "text": "" },
+    { "from": "ifyears_clc", "to": "ifyears_end", "text": "" }
+  ]
+}
